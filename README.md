@@ -1,58 +1,258 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Sistema web de gestión de productos y pedidos
 
-## About Laravel
+La aplicación permite a pequeños comerciantes administrar su
+catalogo y gestionar sus pedidos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tecnologias utilizadas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3
+- Laravel 13
+- SQLite
+- Eloquent ORM
+- Blade
+- HTML, CSS y JavaScript Vanilla
+- PHPUnit
+- Git
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Instalacion
 
-## Learning Laravel
+### Requisitos
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3 o superior.
+- Composer.
+- Extensiones PHP requeridas por Laravel, incluyendo SQLite.
+- Git.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Configuración del proyecto
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Clonar el repositorio y acceder a su directorio.
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Instalar las dependencias:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Crear el archivo de configuración:
 
-## Contributing
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Configurar SQLite en el archivo `.env`:
 
-## Code of Conduct
+```env
+DB_CONNECTION=sqlite
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Crear la base de datos y ejecutar las migraciones:
 
-## Security Vulnerabilities
+```bash
+touch database/database.sqlite
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Iniciar el servidor:
 
-## License
+```bash
+php artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Acceder desde el navegador a:
+
+http://localhost:8000
+
+## Funcionalidades
+
+### Gestion de productos
+
+- Registro de productos.
+- Consulta del catalogo.
+- Busqueda por nombre.
+- Edicion de informacion.
+- Activacion y desactivacion.
+- Eliminación logica.
+- Control de precios y existencias.
+
+### Gestión de pedidos
+
+- Registro de pedidos con uno o varios productos.
+- Calculo dinamico del total estimado.
+- Calculo del total definitivo en el servidor.
+- Descuento automatico de inventario.
+- Consulta del historial y detalle de pedidos.
+- Actualizacion de estados.
+- Restitución de inventario por cancelacion.
+
+### Dashboard
+
+- Cantidad de productos activos.
+- Alertas de inventario bajo.
+- Pedidos pendientes, en preparación y entregados.
+- Valor acumulado de pedidos entregados.
+- Pedidos recientes.
+
+## Arquitectura
+
+La aplicación utiliza el patrón MVC proporcionado por Laravel.
+
+- Modelos: representan las entidades y sus relaciones.
+- Controladores: gestionan las solicitudes HTTP, validaciones
+  y reglas de negocio.
+- Vistas: presentan la información mediante Blade.
+- Rutas: conectan las solicitudes con los controladores.
+- Migraciones: definen la estructura de la base de datos.
+
+Se priorizo una arquitectura sencilla y proporcional al
+alcance del proyecto.
+
+## Modelo de datos
+
+```mermaid
+erDiagram
+    PRODUCTOS ||--o{ DETALLE_PEDIDOS : contiene
+    PEDIDOS ||--|{ DETALLE_PEDIDOS : incluye
+
+    PRODUCTOS {
+        int id PK
+        string nombre
+        text descripcion
+        string categoria
+        int precio
+        int stock
+        boolean activo
+        datetime deleted_at
+    }
+
+    PEDIDOS {
+        int id PK
+        string cliente
+        string direccion
+        int total
+        string estado
+        datetime created_at
+    }
+
+    DETALLE_PEDIDOS {
+        int id PK
+        int pedido_id FK
+        int producto_id FK
+        string nombre_producto
+        int cantidad
+        int precio_unitario
+        int subtotal
+    }
+```
+
+La entidad detalle_pedidos permite representar la relación
+entre productos y pedidos, almacenando las cantidades y
+los precios correspondientes a cada compra.
+
+## Ciclo de vida de un pedido
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pendiente
+    Pendiente --> En_preparacion
+    En_preparacion --> En_camino
+    En_camino --> Entregado
+    Pendiente --> Cancelado
+    En_preparacion --> Cancelado
+    Entregado --> [*]
+    Cancelado --> [*]
+```
+
+Los estados entregado y cancelado son terminales.
+
+## Reglas de negocio
+
+- El precio debe ser mayor que cero y la cantidad disponible no puede ser negativa.
+- Solo se pueden solicitar productos activos y cantidades enteras positivas que no superen el inventario disponible.
+- Cada pedido debe contener al menos un producto. El total corresponde a la suma del precio por la cantidad de cada producto.
+- Al registrar un pedido, se debe descontar la cantidad correspondiente del inventario.
+- Al cancelar un pedido pendiente o en preparación, se debe devolver el inventario una sola vez.
+- Los pedidos entregados o cancelados no podran cambiar de estado.
+- La eliminacion de productos no debe afectar la informacion historica de los pedidos.
+
+
+## Dificultades y soluciones
+
+### Consistencia del inventario
+
+Durante el registro de pedidos era necesario garantizar que,
+si uno de los productos no tenía suficiente inventario,
+ninguna modificación parcial permaneciera en la base de datos.
+
+Se utilizaron transacciones mediante DB::transaction().
+Si ocurre un error, las operaciones realizadas dentro de la
+transacción se revierten mediante rollback.
+
+También se implementó un descuento condicionado a la
+disponibilidad de stock.
+
+### Integridad histórica
+
+Modificar el nombre o precio de un producto no debe alterar
+la información de pedidos registrados anteriormente.
+
+Por esta razon, cada detalle conserva el nombre del producto,
+su precio unitario y el subtotal correspondiente a la compra.
+
+Se implemento SoftDeletes para evitar la eliminación fisica
+de productos que forman parte del historial comercial.
+
+### Cancelación de pedidos
+
+La cancelacion representa una operación de compensación,
+debido a que el pedido original ya fue registrado.
+
+La actualización del estado y la restitución del inventario
+se ejecutan dentro de una misma transacción.
+
+Se restringieron las transiciones permitidas para impedir
+cancelaciones repetidas y restituciones duplicadas.
+
+## Pruebas automatizadas
+
+Ejecutar:
+
+```bash
+php artisan test
+```
+
+Escenarios implementados:
+
+- Aislamiento de la base de datos de pruebas.
+- Registro correcto de un pedido.
+- Calculo del total y descuento de inventario.
+- Rollback por stock insuficiente.
+- Rechazo de transiciones invalidas.
+- Cancelacion y restitucion de inventario.
+- Prevención de doble cancelación.
+- Carga del dashboard.
+
+Las pruebas utilizan SQLite en memoria y RefreshDatabase
+para evitar modificaciones sobre los datos locales.
+
+## Capturas de pantalla
+
+Las evidencias visuales de la aplicación se encuentran
+en el directorio docs/capturas.
+
+## Mejoras futuras
+
+- Autenticacion y autorizacion por roles.
+- Paginacion de productos y pedidos.
+- Filtros avanzados.
+- API REST.
+- Reportes comerciales.
+- Pruebas de concurrencia y mayor cobertura automatizada.
+
+## Autor
+
+David Rafael Solano Jimenez
+
+Ingeniería de Sistemas — Universidad Simón Bolívar.
+
