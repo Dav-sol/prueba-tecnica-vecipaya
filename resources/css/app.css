@@ -1,0 +1,392 @@
+@import 'tailwindcss';
+
+:root {
+    --primario: #267456;
+    --primario-hover: #1b5941;
+    --oscuro: #142e25;
+    --fondo: #f5f7f9;
+    --blanco: #ffffff;
+    --texto: #182b24;
+    --secundario: #64748b;
+    --borde: #e2e7e4;
+    --peligro: #b91c1c;
+    --radio: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 24px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 24px 0 16px;
+}
+
+a {
+    color: var(--primario);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Navegación */
+
+.header {
+    background: var(--oscuro);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    gap: 20px;
+}
+
+.marca {
+    color: white;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.marca small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #b5c9bf;
+}
+
+.navegacion {
+    display: flex;
+    gap: 8px;
+}
+
+.navegacion a {
+    color: #d0dfd6;
+    padding: 9px 16px;
+    border-radius: 8px;
+}
+
+.navegacion a.activo,
+.navegacion a:hover {
+    background: #ffffff18;
+    color: white;
+    text-decoration: none;
+}
+
+/* Contenedor principal */
+
+.contenido {
+    max-width: 1200px;
+    margin: auto;
+    padding: 32px 24px;
+}
+
+.panel {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* Formularios */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    background: white;
+    border: 1px solid #d5ddd8;
+    border-radius: 8px;
+    font: inherit;
+    color: var(--texto);
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px #26745618;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Botones */
+
+button, .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primario);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover, .boton:hover {
+    background: var(--primario-hover);
+    text-decoration: none;
+}
+
+button[type="button"] {
+    background: #eaf3ee;
+    color: var(--primario);
+}
+
+.eliminar-producto,
+button.eliminar-producto,
+.boton-peligro {
+    background: #fef2f2;
+    color: var(--peligro);
+}
+
+button.eliminar-producto:hover,
+.boton-peligro:hover {
+    background: #fee2e2;
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acciones form {
+    margin: 0;
+}
+
+/* Tablas */
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+th {
+    color: var(--secundario);
+    background: #f8faf9;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8faf9;
+}
+
+/* Formulario de pedidos */
+
+#productos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fila-producto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--fondo);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.fila-producto select {
+    flex: 3;
+}
+
+.fila-producto input {
+    flex: 1;
+    min-width: 75px;
+}
+
+#total-pedido {
+    color: var(--primario);
+    font-size: 26px;
+}
+
+/* Indicadores del dashboard */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.indicador {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 20px;
+}
+
+.indicador span {
+    color: var(--secundario);
+    font-size: 13px;
+}
+
+.indicador strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px;
+}
+
+/* Estados */
+
+.estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.pendiente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.en_preparacion {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.en_camino {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.entregado {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.cancelado {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Mensajes */
+
+.errores {
+    padding: 12px 30px;
+    background: #fef2f2;
+    color: var(--peligro);
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .contenido {
+        padding: 20px 14px 100px;
+    }
+
+    .header {
+        padding: 16px 20px;
+    }
+
+    .navegacion {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        justify-content: space-around;
+        padding: 12px;
+        border-top: 1px solid var(--borde);
+        z-index: 100;
+    }
+
+    .navegacion a {
+        color: var(--secundario);
+    }
+
+    .navegacion a.activo,
+    .navegacion a:hover {
+        color: var(--primario);
+        background: #eaf3ee;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .indicador {
+        padding: 14px;
+    }
+
+    .indicador strong {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .fila-producto {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}
