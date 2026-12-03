@@ -18,7 +18,7 @@ return new class extends Migration
                 ->restrictOnDelete();
             $table->foreignId('producto_id')
                 ->constrained('productos')
-                ->restrictionOnDelete();
+                ->restrictOnDelete();
             $table->string('nombre_producto');
             $table->integer('cantidad');
             $table->integer('precio_unitario');
